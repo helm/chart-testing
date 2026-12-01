@@ -100,6 +100,9 @@ Samples are provided in the [etc](etc) folder.
 
 ### Examples
 
+See [Scanning packaged charts for secrets](examples/chart-package-secrets)
+for an opt-in check you can use with `ct lint` and before publishing.
+
 The following example show various way of configuring the same thing:
 
 #### CLI
