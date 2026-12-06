@@ -602,6 +602,19 @@ func TestChart_CreateInstallParams(t *testing.T) {
 	assert.NotEqual(t, "simple-deployment", release)
 }
 
+func TestChart_CreateInstallParams_InvalidCharactersInChartDir(t *testing.T) {
+	// Helm accepts chart directories and names such as "My_Chart.v2", but
+	// namespaces must be DNS-1123 labels and release names must be lowercase.
+	chrt := &Chart{path: "charts/My_Chart.v2", yaml: &util.ChartYaml{Name: "My_Chart.v2"}}
+
+	release, namespace := chrt.CreateInstallParams("Build_1", "")
+	dns1123Label := `^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`
+	assert.Regexp(t, dns1123Label, release)
+	assert.Regexp(t, dns1123Label, namespace)
+	assert.Regexp(t, `^my-chart-v2-[0-9a-z]{10}$`, release)
+	assert.Regexp(t, `^my-chart-v2-build-1-[0-9a-z]{10}$`, namespace)
+}
+
 func TestInstallChart_SkipsLibraryChart(t *testing.T) {
 	chrt, err := NewChart("testdata/library_chart")
 	assert.Nil(t, err)
