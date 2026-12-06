@@ -83,6 +83,9 @@ func TestSanitizeName(t *testing.T) {
 		{"one-shorter-than-max-length", len("one-shorter-than-max-length") + 1, "one-shorter-than-max-length"},
 		{"oone-longer-than-max-length", len("oone-longer-than-max-length") - 1, "one-longer-than-max-length"},
 		{"foo-would-start-with-hyphen-after-trimming", len("foo-would-start-with-hyphen-after-trimming") - 3, "would-start-with-hyphen-after-trimming"},
+		{"My_Chart-abc123", 63, "my-chart-abc123"},
+		{"app.v2-abc123", 63, "app-v2-abc123"},
+		{"_Chart-abc123", 63, "chart-abc123"},
 	}
 
 	for index, testData := range testDataSlice {

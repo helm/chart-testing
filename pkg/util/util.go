@@ -217,15 +217,22 @@ func GithubGroupsEnd(w io.Writer) {
 	fmt.Fprintln(w, "::endgroup::")
 }
 
-func SanitizeName(s string, maxLength int) string {
-	reg := regexp.MustCompile("^[^a-zA-Z0-9]+")
+var (
+	invalidNameChars = regexp.MustCompile("[^a-z0-9-]")
+	leadingNonAlnum  = regexp.MustCompile("^[^a-z0-9]+")
+)
 
-	excess := len(s) - maxLength
-	result := s
+// SanitizeName turns s into a valid DNS-1123 label (lowercase alphanumerics
+// and '-', starting with an alphanumeric) of at most maxLength characters,
+// keeping its end, so it can be used as a namespace and a release name.
+func SanitizeName(s string, maxLength int) string {
+	result := invalidNameChars.ReplaceAllString(strings.ToLower(s), "-")
+
+	excess := len(result) - maxLength
 	if excess > 0 {
-		result = s[excess:]
+		result = result[excess:]
 	}
-	return reg.ReplaceAllString(result, "")
+	return leadingNonAlnum.ReplaceAllString(result, "")
 }
 
 func GetRandomPort() (int, error) {
