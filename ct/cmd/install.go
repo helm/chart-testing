@@ -98,7 +98,7 @@ func install(cmd *cobra.Command, _ []string) error {
 
 	testing, err := chart.NewTesting(*configuration)
 	if err != nil {
-		fmt.Println(err)
+		return err
 	}
 	results, err := testing.InstallCharts()
 	testing.PrintResults(results)
