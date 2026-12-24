@@ -55,7 +55,8 @@ func (g Git) MergeBase(commit1 string, commit2 string) (string, error) {
 }
 
 func (g Git) ListChangedFilesInDirs(commit string, dirs ...string) ([]string, error) {
-	cmd, err := g.exec.CreateProcess("git", "diff", "--find-renames", "--name-only", "-z", commit, "--", dirs)
+	// Rename detection would list only the new path of a moved file, hiding the change to the chart it left.
+	cmd, err := g.exec.CreateProcess("git", "diff", "--no-renames", "--name-only", "-z", commit, "--", dirs)
 	if err != nil {
 		return nil, fmt.Errorf("failed creating diff: %w", err)
 	}

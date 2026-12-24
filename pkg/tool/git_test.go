@@ -69,3 +69,27 @@ func TestGitListChangedFilesPreservesPaths(t *testing.T) {
 	_, err = git.ListChangedFilesInDirs("missing-revision", "charts")
 	require.ErrorContains(t, err, "failed creating diff")
 }
+
+func TestGitListChangedFilesListsBothSidesOfRename(t *testing.T) {
+	if _, err := osexec.LookPath("git"); err != nil {
+		t.Skip("git is required")
+	}
+	t.Chdir(t.TempDir())
+	run := func(args ...string) string {
+		t.Helper()
+		out, err := osexec.Command("git", args...).CombinedOutput()
+		require.NoError(t, err, "%s", out)
+		return strings.TrimSpace(string(out))
+	}
+	run("init", "--quiet")
+	require.NoError(t, os.MkdirAll("charts/alpha", 0o700))
+	require.NoError(t, os.MkdirAll("charts/beta", 0o700))
+	require.NoError(t, os.WriteFile("charts/alpha/serviceaccount.yaml", []byte("kind: ServiceAccount\n"), 0o600))
+	run("add", "--all")
+	tree := run("write-tree")
+	run("mv", "charts/alpha/serviceaccount.yaml", "charts/beta/serviceaccount.yaml")
+
+	files, err := NewGit(exec.NewProcessExecutor(false)).ListChangedFilesInDirs(tree, "charts")
+	require.NoError(t, err)
+	assert.ElementsMatch(t, []string{"charts/alpha/serviceaccount.yaml", "charts/beta/serviceaccount.yaml"}, files)
+}
