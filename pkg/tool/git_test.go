@@ -69,3 +69,37 @@ func TestGitListChangedFilesPreservesPaths(t *testing.T) {
 	_, err = git.ListChangedFilesInDirs("missing-revision", "charts")
 	require.ErrorContains(t, err, "failed creating diff")
 }
+
+func TestGitRemoveWorktreeWithUntrackedFiles(t *testing.T) {
+	if _, err := osexec.LookPath("git"); err != nil {
+		t.Skip("git is required")
+	}
+	t.Chdir(t.TempDir())
+	run := func(args ...string) string {
+		t.Helper()
+		out, err := osexec.Command("git", args...).CombinedOutput()
+		require.NoError(t, err, "%s", out)
+		return strings.TrimSpace(string(out))
+	}
+	run("init", "--quiet")
+	run("config", "user.name", "test")
+	run("config", "user.email", "test@example.com")
+	run("config", "commit.gpgsign", "false")
+	chartDir := filepath.Join("charts", "foo")
+	require.NoError(t, os.MkdirAll(chartDir, 0o755))
+	require.NoError(t, os.WriteFile(filepath.Join(chartDir, "Chart.yaml"), []byte("name: foo\n"), 0o600))
+	run("add", ".")
+	run("commit", "--quiet", "--message", "initial")
+
+	git := NewGit(exec.NewProcessExecutor(false))
+	require.NoError(t, git.AddWorktree("previous", "HEAD"))
+
+	// "helm dependency build" writes the chart's dependencies into the worktree.
+	dependencies := filepath.Join("previous", chartDir, "charts")
+	require.NoError(t, os.MkdirAll(dependencies, 0o755))
+	require.NoError(t, os.WriteFile(filepath.Join(dependencies, "bar-0.1.0.tgz"), nil, 0o600))
+
+	require.NoError(t, git.RemoveWorktree("previous"))
+	assert.NoDirExists(t, "previous")
+	assert.NotContains(t, run("worktree", "list"), "previous")
+}
