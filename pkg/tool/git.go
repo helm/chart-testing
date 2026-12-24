@@ -42,7 +42,8 @@ func (g Git) AddWorktree(path string, ref string) error {
 }
 
 func (g Git) RemoveWorktree(path string) error {
-	return g.exec.RunProcess("git", "worktree", "remove", path)
+	// Building chart dependencies leaves untracked files in the worktree, which git refuses to remove without --force.
+	return g.exec.RunProcess("git", "worktree", "remove", "--force", path)
 }
 
 func (g Git) Show(file string, remote string, branch string) (string, error) {
