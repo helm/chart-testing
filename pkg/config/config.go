@@ -140,7 +140,7 @@ func LoadConfiguration(cfgFile string, cmd *cobra.Command, printConfig bool) (*C
 	}
 
 	// Disable upgrade (this does some expensive dependency building on previous revisions)
-	// when neither "install" nor "lint-and-install" have not been specified.
+	// when neither "install" nor "lint-and-install" have been specified.
 	cfg.Upgrade = isInstall && cfg.Upgrade
 	if (cfg.TargetBranch == "" || cfg.Remote == "") && cfg.Upgrade {
 		return nil, errors.New("specifying '--upgrade=true' without '--target-branch' or '--remote', is not allowed")

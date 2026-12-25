@@ -58,11 +58,11 @@ func addLintFlags(flags *flag.FlagSet) {
 		is searched in the current directory, '$HOME/.ct', and '/etc/ct', in
 		that order`))
 	flags.String("chart-yaml-schema", "", heredoc.Doc(`
-		The schema for chart.yml validation. If not specified, 'chart_schema.yaml'
+		The schema for Chart.yaml validation. If not specified, 'chart_schema.yaml'
 		is searched in the current directory, '$HOME/.ct', and '/etc/ct', in
 		that order.`))
 	flags.Bool("validate-maintainers", true, heredoc.Doc(`
-		Enable validation of maintainer account names in chart.yml.
+		Enable validation of maintainer account names in Chart.yaml.
 		Works for GitHub, GitLab, and Bitbucket`))
 	flags.Bool("check-version-increment", true, "Activates a check for chart version increments")
 	flags.Bool("validate-chart-schema", true, heredoc.Doc(`

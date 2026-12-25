@@ -37,7 +37,7 @@ ct lint [flags]
       --chart-repos strings                  Additional chart repositories for dependency resolutions.
                                              Repositories should be formatted as 'name=url' (ex: local=http://127.0.0.1:8879/charts).
                                              May be specified multiple times or separate values with commas
-      --chart-yaml-schema string             The schema for chart.yml validation. If not specified, 'chart_schema.yaml'
+      --chart-yaml-schema string             The schema for Chart.yaml validation. If not specified, 'chart_schema.yaml'
                                              is searched in the current directory, '$HOME/.ct', and '/etc/ct', in
                                              that order.
       --charts strings                       Specific charts to test. Disables changed charts detection and
@@ -73,7 +73,7 @@ ct lint [flags]
       --target-branch string                 The name of the target branch used to identify changed charts (default "main")
       --use-helmignore                       Use .helmignore when identifying changed charts
       --validate-chart-schema                Enable schema validation of 'Chart.yaml' using Yamale (default true)
-      --validate-maintainers                 Enable validation of maintainer account names in chart.yml.
+      --validate-maintainers                 Enable validation of maintainer account names in Chart.yaml.
                                              Works for GitHub, GitLab, and Bitbucket (default true)
       --validate-yaml                        Enable linting of 'Chart.yaml' and values files (default true)
 ```
