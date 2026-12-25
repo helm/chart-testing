@@ -27,7 +27,7 @@ ct lint-and-install [flags]
       --chart-repos strings                  Additional chart repositories for dependency resolutions.
                                              Repositories should be formatted as 'name=url' (ex: local=http://127.0.0.1:8879/charts).
                                              May be specified multiple times or separate values with commas
-      --chart-yaml-schema string             The schema for chart.yml validation. If not specified, 'chart_schema.yaml'
+      --chart-yaml-schema string             The schema for Chart.yaml validation. If not specified, 'chart_schema.yaml'
                                              is searched in the current directory, '$HOME/.ct', and '/etc/ct', in
                                              that order.
       --charts strings                       Specific charts to test. Disables changed charts detection and
@@ -67,7 +67,7 @@ ct lint-and-install [flags]
                                              identifier.
       --remote string                        The name of the Git remote used to identify changed charts (default "origin")
       --since string                         The Git reference used to identify changed charts (default "HEAD")
-      --skip-clean-up                        Skip resources clean-up. Used if need to continue other flows or keep it around.
+      --skip-clean-up                        Skip resources clean-up. Used if you need to continue other flows or keep it around.
       --skip-helm-dependencies               Skip running 'helm dependency build' before linting
       --skip-missing-values                  When --upgrade has been passed, this flag will skip testing CI values files from the
                                              previous chart revision if they have been deleted or renamed at the current chart
@@ -77,7 +77,7 @@ ct lint-and-install [flags]
                                              current version should not introduce a breaking change according to the SemVer spec
       --use-helmignore                       Use .helmignore when identifying changed charts
       --validate-chart-schema                Enable schema validation of 'Chart.yaml' using Yamale (default true)
-      --validate-maintainers                 Enable validation of maintainer account names in chart.yml.
+      --validate-maintainers                 Enable validation of maintainer account names in Chart.yaml.
                                              Works for GitHub, GitLab, and Bitbucket (default true)
       --validate-yaml                        Enable linting of 'Chart.yaml' and values files (default true)
 ```
