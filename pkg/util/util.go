@@ -197,7 +197,14 @@ func BreakingChangeAllowed(left string, right string) (bool, error) {
 		return false, fmt.Errorf("failed parsing semantic version constraint: %w", err)
 	}
 
-	minor, reasons := c.Validate(rightVersion)
+	// Ignore the pre-release part of the new version. Otherwise the constraint
+	// rejects any pre-release version, flagging e.g. 1.2.3 -> 1.3.0-rc.1 as breaking.
+	rightRelease, err := rightVersion.SetPrerelease("")
+	if err != nil {
+		return false, fmt.Errorf("failed parsing semantic version: %w", err)
+	}
+
+	minor, reasons := c.Validate(&rightRelease)
 	if len(reasons) > 0 {
 		err = multierror.Append(err, reasons...)
 	}
